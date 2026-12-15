@@ -8,7 +8,9 @@ It adds standards-based gamepad controls and installable/offline PWA packaging. 
 bundled assets remain from upstream; this note makes no separate claim about any
 third-party asset rights.
 
-For a reproducible local build, run `npm ci`, `npm test`, and `npm run build`.
+Use Node.js 22.15 or newer. For a reproducible local build, run `npm ci`, then
+`npm run build` and `npm test`. Publish the resulting `docs/` directory only when
+ready to deploy; a source update alone does not update an existing deployment.
 
 ----
 ## 用React、Redux、Immutable做俄罗斯方块
