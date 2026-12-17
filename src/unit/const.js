@@ -1,5 +1,5 @@
 import { List } from 'immutable';
-import i18n from '../../i18n.json';
+import locale from '../../i18n.json';
 
 const blockShape = {
   I: [
@@ -101,7 +101,7 @@ const getParam = (param) => { // 获取浏览器参数
 
 const lan = (() => {
   // ?lan= wins; otherwise follow the browser's language when supported (zh-* maps to cn).
-  const supported = l => i18n.lan.indexOf(l) !== -1;
+  const supported = l => locale.lan.indexOf(l) !== -1;
   const param = getParam('lan').toLowerCase();
   if (supported(param)) return param;
   const languages = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
@@ -110,12 +110,14 @@ const lan = (() => {
     const l = code === 'zh' ? 'cn' : code;
     if (supported(l)) return l;
   }
-  return i18n.default;
+  return locale.default;
 })();
 
-document.title = i18n.data.title[lan];
+document.title = locale.data.title[lan];
 
-module.exports = {
+const i18n = locale.data;
+
+export {
   blockShape,
   origin,
   blockType,
@@ -131,5 +133,5 @@ module.exports = {
   eachLines,
   transform,
   lan,
-  i18n: i18n.data,
+  i18n,
 };

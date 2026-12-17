@@ -100,4 +100,5 @@ const unit = {
   isFocus,
 };
 
-module.exports = unit;
+export const { getNextType, want, isClear, isOver, subscribeRecord, isMobile } = unit;
+export { visibilityChangeEvent, isFocus };
